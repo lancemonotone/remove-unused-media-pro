@@ -1,0 +1,34 @@
+# Cursor / local agent
+.cursor/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# Logs and temp
+*.log
+*.tmp
+*.temp
+
+# Duplicate / scratch assets
+**/admin-styles copy.css
+
+# Composer / Node (if added later)
+/vendor/
+/node_modules/
+composer.lock
+package-lock.json
+yarn.lock
+
+# Local env
+.env
+.env.*

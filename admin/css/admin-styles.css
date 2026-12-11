@@ -1,0 +1,1471 @@
+/**
+ * Admin styles for Remove Unused Media Pro.
+ */
+
+/* =============================================== */
+/* Common/Shared Styles */
+/* =============================================== */
+
+/* General Layout & Cards */
+.rump-card {
+  background-color: #fff;
+  border: 1px solid #ccd0d4;
+  border-radius: 4px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+  margin-bottom: 20px;
+  padding: 20px;
+
+  h2 {
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee;
+  }
+}
+
+.rump-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+
+  h2 {
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+}
+
+/* Notices and Text Styles */
+.rump-notice {
+  padding: 10px 15px;
+  border-radius: 4px;
+  margin: 10px 0;
+
+  &.rump-notice-warning {
+    /* Nested modifier */
+    background-color: #fcf8e3;
+    border-left: 4px solid #f0ad4e;
+    color: #8a6d3b;
+  }
+  /* Add other notice types (info, error, success) if needed */
+}
+
+.rump-error-text {
+  color: #d32f2f;
+  font-weight: bold;
+  display: inline-block;
+  margin: 5px 0;
+  padding: 3px 0;
+}
+
+.rump-warning-text {
+  color: #ff9800;
+  font-weight: bold;
+  display: inline-block;
+  margin: 5px 0;
+  padding: 3px 0;
+}
+
+/* Buttons */
+.wp-core-ui .button.rump-button,
+.wp-core-ui .button-primary.rump-button {
+  line-height: 1.4;
+
+  &.rump-scan-success {
+    /* Specific modifier */
+    background-color: #46b450;
+    border-color: #46b450;
+    color: #fff;
+    box-shadow: 0 1px 0 #46b450;
+
+    &:hover,
+    &:focus {
+      background-color: #389e41;
+      border-color: #389e41;
+      color: #fff;
+    }
+
+    .dashicons {
+      margin-top: 4px;
+    }
+  }
+}
+
+/* Modals (Base Styles - Assuming common structure) */
+.rump-modal {
+  display: none;
+  position: fixed;
+  z-index: 100000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.4);
+  animation: rumpFadeIn 0.3s;
+
+  .spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    visibility: hidden;
+    margin: 0;
+    z-index: 10;
+  }
+
+  &.is-loading {
+    .rump-modal-content-inner {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .spinner.is-active {
+      visibility: visible;
+    }
+  }
+}
+
+.rump-modal-content {
+  position: relative;
+  background-color: #fefefe;
+  margin: 5% auto;
+  padding: 0;
+  border: 1px solid #888;
+  border-radius: 4px;
+  width: 80%; /* Default width, can be overridden by specific modal styles */
+  max-width: none;
+  max-height: 85vh;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  animation: rumpSlideIn 0.3s;
+
+  @media screen and (max-width: 782px) {
+    width: 95%;
+    margin: 10% auto;
+  }
+}
+
+.rump-modal-header {
+  padding: 15px 20px;
+  background-color: #f8f8f8;
+  border-bottom: 1px solid #e5e5e5;
+  border-radius: 4px 4px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rump-modal-title {
+  margin: 0;
+  font-size: 1.4em;
+}
+
+.rump-modal-close {
+  color: #aaa;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+
+  &:hover,
+  &:focus {
+    color: #0073aa;
+    text-decoration: none;
+  }
+}
+
+.rump-modal-content-inner {
+  padding: 20px;
+  overflow-y: auto;
+  max-height: calc(80vh - 140px); /* Base height, might need adjustment */
+  position: relative;
+  min-height: 100px;
+}
+
+.rump-modal-footer {
+  padding: 15px 20px;
+  background-color: #f8f8f8;
+  border-top: 1px solid #e5e5e5;
+  border-radius: 0 0 4px 4px;
+  text-align: right;
+
+  button {
+    margin-left: 10px;
+  }
+}
+
+/* Common Loading/Processing Styles */
+.rump-loading {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+.rump-processing-overlay {
+  /* Assumed common */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rump-processing-content {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 5px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+
+  p {
+    margin: 15px 0;
+    font-size: 16px;
+  }
+}
+
+/* Common Progress Bar Styles */
+.rump-progress {
+  height: 20px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 10px 0; /* Example margin, adjust as needed */
+}
+
+.rump-progress-bar {
+  height: 100%;
+  background-color: #0073aa;
+  transition: width 0.3s ease;
+  width: 0; /* Default width */
+}
+
+.rump-progress-text {
+  font-size: 14px;
+  color: #555;
+}
+
+/* Common Pagination Styles */
+.tablenav {
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.tablenav-pages {
+  text-align: right;
+  margin-bottom: 15px;
+
+  .page-numbers {
+    display: inline-block;
+    min-width: 28px;
+    height: 28px;
+    margin: 0 3px;
+    padding: 0 5px;
+    border: 1px solid #d2d2d2;
+    border-radius: 3px;
+    background-color: #f7f7f7;
+    color: #32373c;
+    font-size: 13px;
+    line-height: 28px;
+    text-align: center;
+    text-decoration: none;
+
+    &.current {
+      background-color: #0073aa;
+      border-color: #0073aa;
+      color: #fff;
+
+      &:hover {
+        background-color: #006799;
+        border-color: #006799;
+      }
+    }
+
+    &:hover {
+      background-color: #e5e5e5;
+      border-color: #aaa;
+    }
+  }
+}
+
+/* Common Animations */
+@keyframes rumpFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rumpSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes rump-highlight-update {
+  0% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: #fff3cd;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* =============================================== */
+/* Page-Specific Styles (To be wrapped later) */
+/* =============================================== */
+
+/* Common Table Styles - Shared by Results and Trash pages */
+.rump-thumbnail {
+  max-width: 60px;
+  max-height: 60px;
+  border: 1px solid #ddd;
+}
+
+.rump-no-thumbnail {
+  width: 60px;
+  height: 60px;
+  background-color: #f1f1f1;
+  border: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rump-attachment-id {
+  color: #666;
+  font-size: 12px;
+}
+
+.rump-action-bottom {
+  margin-top: 20px;
+}
+
+/* Common metadata styles */
+.rump-item-meta {
+  color: #666;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.rump-no-items {
+  padding: 20px;
+  text-align: center;
+  color: #666;
+}
+
+/* Dashboard Styles */
+.toplevel_page_remove-unused-media-pro {
+  .rump-dashboard-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .rump-stats-card,
+  .rump-scan-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+    min-width: 300px;
+  }
+
+  .rump-stats-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 20px;
+    align-items: center;
+  }
+
+  .rump-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+  }
+
+  .rump-stat {
+    text-align: center;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 4px;
+
+    /* Clickable stats styling nested */
+    &.rump-stat-clickable {
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+
+      &:hover {
+        background-color: #f0f0f0;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+        &::after {
+          opacity: 1;
+        }
+      }
+
+      &::after {
+        content: "\f177";
+        font-family: dashicons;
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        font-size: 14px;
+        color: #0073aa;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+    }
+
+    .rump-stat-number {
+      display: block;
+      font-size: 24px;
+      font-weight: bold;
+      color: #0073aa;
+      margin-bottom: 5px;
+    }
+
+    .rump-stat-label {
+      display: block;
+      color: #444;
+    }
+  }
+
+  .rump-scan-options {
+    margin: 15px 0;
+  }
+
+  .rump-form-actions {
+    margin-top: 20px;
+  }
+
+  .rump-scan-details {
+    color: #666;
+    font-size: 13px;
+  }
+
+  .rump-results-summary {
+    /* Dashboard context */
+    margin-top: 20px;
+  }
+
+  .rump-help-content {
+    ul {
+      margin-left: 20px;
+    }
+  }
+
+  /* Responsive Styles specific to Dashboard */
+  @media screen and (max-width: 782px) {
+    .rump-dashboard-top {
+      flex-direction: column;
+    }
+    .rump-stats-grid {
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+  }
+
+  /* Animation highlight - Assuming used on dashboard stats */
+  .rump-stat-highlight {
+    animation: rump-highlight-update 1.5s ease-in-out;
+  }
+}
+
+/* End Breakdown Styles */
+
+/* Results Styles */
+.unused-media_page_remove-unused-media-pro-results {
+  .rump-actions {
+    margin-bottom: 20px;
+  }
+
+  /* Table styling now handled by common styles */
+
+  /* Checkbox styling now handled by common styles */
+
+  /* Operation settings */
+  .rump-operation-settings {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+  }
+
+  .rump-setting-row {
+    margin-bottom: 12px;
+    &:last-child {
+      margin-bottom: 0;
+    }
+    label {
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .description {
+      margin-top: 3px;
+      margin-left: 24px;
+      font-size: 12px;
+      color: #666;
+    }
+  }
+
+  .rump-deletion-description {
+    margin-top: 10px;
+  }
+
+  .rump-results-toolbar {
+    --toolbar-gap: 0.75rem;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--toolbar-gap);
+    margin-block-end: 0.25rem;
+
+    & .alignleft,
+    & .alignright {
+      float: none;
+      margin: 0;
+    }
+
+    & .rump-results-search-box {
+      flex: 1 1 12rem;
+      display: flex;
+      align-items: center;
+    }
+
+    & .rump-results-search {
+      inline-size: 100%;
+      max-inline-size: 20rem;
+      min-inline-size: 10rem;
+    }
+
+    & .rump-items-per-page {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      text-align: end;
+
+      label {
+        margin-inline-end: 0.5rem;
+        font-size: 13px;
+      }
+
+      select {
+        min-inline-size: 5rem;
+      }
+    }
+  }
+
+  .rump-search-status {
+    margin-block: 0 0.75rem;
+    font-size: 0.8125rem;
+    color: #646970;
+  }
+
+  .rump-results.rump-results-searching {
+    & .rump-results-search {
+      opacity: 0.7;
+    }
+  }
+
+  .rump-no-results-row td {
+    padding-block: 1.5rem;
+    text-align: center;
+    color: #646970;
+  }
+
+  /* Pagination */
+  .rump-pagination-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background-color: #f9f9f9;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+
+    @media screen and (max-width: 782px) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .rump-pagination-info {
+    color: #555;
+    font-size: 13px;
+
+    @media screen and (max-width: 782px) {
+      margin-bottom: 10px;
+    }
+  }
+
+  /* Items per page styling now handled by common styles */
+
+  /* Deleting state */
+  .rump-deleting {
+    opacity: 0.7;
+    background-color: #f9f9f9 !important;
+  }
+
+  /* Selection Banner Styles */
+  .rump-selection-banner {
+    background: #f0f6fc;
+    border: 1px solid #c3dafe;
+    border-radius: 4px;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+
+    p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    a {
+      color: #0073aa;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .rump-all-selected-info {
+      background: #d1ecf1;
+      border-color: #bee5eb;
+      padding: 8px 12px;
+      border-radius: 3px;
+
+      strong {
+        color: #0c5460;
+      }
+    }
+  }
+
+  .rump-enhanced-confirm-modal {
+    .rump-confirm-details {
+      margin-bottom: 20px;
+
+      .rump-confirm-stats {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 4px;
+        margin-top: 15px;
+        border-left: 4px solid #0073aa;
+      }
+    }
+
+    .rump-confirm-input {
+      margin-top: 20px;
+
+      input {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        margin-top: 8px;
+      }
+    }
+  }
+
+  .rump-progress {
+    width: 100%;
+    height: 20px;
+    background: #f1f1f1;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+
+    .rump-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #0073aa, #005a87);
+      transition: width 0.3s ease;
+      border-radius: 10px;
+    }
+  }
+}
+/* End Results Styles */
+
+/* Trash Page Styles */
+.unused-media_page_remove-unused-media-pro-trash {
+  .rump-trash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .rump-trash-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .rump-empty-older {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .rump-trash-info {
+    margin-left: 20px;
+  }
+
+  .rump-trash-items {
+    margin-top: 20px;
+  }
+
+  .rump-item-meta {
+    color: #666;
+    font-size: 12px;
+    margin-top: 5px;
+  }
+
+  .rump-no-items {
+    padding: 20px;
+    text-align: center;
+    color: #666;
+  }
+
+  /* Table styling now handled by common styles */
+}
+/* End Trash Styles */
+
+/* Settings page */
+.rump-settings-form {
+  .form-table {
+    th {
+      width: 200px;
+    }
+  }
+}
+
+/* Settings description - maybe common? */
+.rump-settings .description {
+  color: #666;
+  font-style: italic;
+}
+
+/* Settings fieldset - maybe common? */
+.rump-settings fieldset label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* Logs page */
+.rump-logs-table {
+  .column-time {
+    width: 20%;
+  }
+  .column-level {
+    width: 10%;
+  }
+  .column-message {
+    width: 50%;
+  }
+  .column-attachment {
+    width: 20%;
+  }
+}
+
+.rump-log-level {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: bold;
+
+  &.rump-log-level-info {
+    background-color: #d9edf7;
+    color: #31708f;
+  }
+  &.rump-log-level-error {
+    background-color: #f2dede;
+    color: #a94442;
+  }
+  &.rump-log-level-warning {
+    background-color: #fcf8e3;
+    color: #8a6d3b;
+  }
+  &.rump-log-level-notice {
+    background-color: #d9edf7;
+    color: #31708f;
+  }
+  &.rump-log-level-debug {
+    background-color: #f5f5f5;
+    color: #777;
+  }
+}
+
+/* Class filter styles - Logs specific? */
+.rump-log-class {
+  display: inline-block;
+  margin: 0 5px;
+  font-weight: bold;
+  min-width: 120px;
+}
+
+/* Media query for responsiveness - needs review if rules inside are common or page-specific */
+@media screen and (max-width: 782px) {
+  .rump-card-header {
+    /* Common? */
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  /* Missing .rump-card-actions */
+}
+
+/* Styles previously identified as potentially Breakdown-specific - THESE SHOULD BE MOVED */
+
+/* Breakdown Styles */
+.unused-media_page_remove-unused-media-pro-breakdown {
+  /* Card margin within tabs */
+  .rump-tab-content {
+    .rump-card {
+      margin-bottom: 20px; /* Add space between cards */
+    }
+  }
+
+  /* Tab navigation */
+  .nav-tab-wrapper {
+    margin-bottom: 20px; /* Space below tabs */
+  }
+
+  /* Action button alignment */
+  .rump-breakdown-actions {
+    display: flex;
+    justify-content: flex-end; /* Align button to the right */
+    margin-bottom: 20px; /* Space below the button */
+  }
+
+  /* Overview Stats specific styles */
+  .rump-stats-overview {
+    margin-bottom: 30px;
+  }
+
+  /* Stat Grid */
+  .rump-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+  }
+
+  .rump-stat {
+    text-align: center;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 4px;
+
+    /* Clickable stats styling nested */
+    &.rump-stat-clickable {
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+
+      &:hover {
+        background-color: #f0f0f0;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+        &::after {
+          opacity: 1;
+        }
+      }
+
+      &::after {
+        content: "\f177"; /* Escaped unicode for CSS content */
+        font-family: dashicons;
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        font-size: 14px;
+        color: #0073aa;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+    }
+  }
+
+  .rump-stat-number {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    color: #0073aa;
+    margin-bottom: 5px;
+  }
+
+  .rump-stat-label {
+    display: block;
+    color: #444;
+  }
+
+  /* Style for the unused stat box */
+  .rump-stat-unused {
+    background-color: #f8f9fa;
+    border: 1px solid #e3e6f0;
+  }
+
+  /* Chart container */
+  .rump-chart-container {
+    position: relative;
+    height: 400px;
+    margin: 20px auto;
+    max-width: 800px;
+
+    @media screen and (max-width: 782px) {
+      & {
+        height: 300px;
+      }
+    }
+  }
+
+  /* Last updated display bar */
+  .rump-last-updated {
+    background: #f8f9fa;
+    padding: 10px 15px;
+    border-left: 4px solid #2271b1;
+    margin: 15px 0 20px;
+    display: flex;
+    align-items: center;
+
+    p {
+      margin: 0;
+      flex-grow: 1;
+    }
+
+    .button {
+      margin-left: 10px;
+    }
+  }
+
+  /* Verification Modal Grid Layout (Specific to Breakdown page interaction) */
+  .rump-verification-samples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+  }
+
+  .rump-verification-sample {
+    border: 1px solid #e5e5e5;
+    border-radius: 3px;
+    padding: 8px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    transition: box-shadow 0.2s ease-in-out;
+    position: relative;
+    overflow: hidden;
+    gap: 5px;
+
+    &:hover {
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .rump-sample-thumbnail {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      height: auto;
+      text-align: center;
+      aspect-ratio: 4 / 3;
+      background-color: #f8f8f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+
+      img {
+        display: block;
+        max-width: 100%;
+        max-height: 100%;
+        height: auto;
+        width: auto;
+        object-fit: contain;
+      }
+    }
+
+    .rump-sample-details {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 0;
+      margin: 0;
+
+      h4 {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.2;
+        margin: 0;
+        padding: 0;
+      }
+
+      .rump-sample-id {
+        font-size: 10px;
+        color: #888;
+        line-height: 1.2;
+        margin: 0;
+        padding: 0;
+      }
+
+      p {
+        font-size: 11px;
+        line-height: 1.3;
+        text-align: left;
+        margin: 0;
+        padding: 0;
+      }
+
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+      }
+
+      li {
+        font-size: 11px;
+        line-height: 1.3;
+        margin: 0;
+        padding: 0;
+      }
+
+      .rump-usage-details {
+        border-top: 1px solid #eee;
+        flex-grow: 1;
+        margin: 0;
+        background-color: #f9f9f9;
+        padding: 10px;
+        border-radius: 3px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+
+        p {
+          margin: 0;
+          padding: 0;
+          width: 100%;
+          font-weight: 500;
+        }
+
+        ul {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          width: 100%;
+        }
+
+        li {
+          font-size: 11px;
+          line-height: 1.3;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 5px;
+          margin-bottom: 2px;
+        }
+
+        code {
+          padding: 1px 3px;
+          background-color: #eee;
+          border-radius: 2px;
+          font-size: 10px;
+          display: inline-block;
+        }
+      }
+
+      .rump-view-link-wrapper {
+        margin: 0;
+        padding: 0;
+        margin-top: auto;
+      }
+
+      .button-small {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 3px 6px;
+        font-size: 11px;
+        flex-shrink: 0;
+        text-align: center;
+      }
+    }
+
+    /* Post Type Banner */
+    &::before {
+      content: attr(data-post-type);
+      position: absolute;
+      top: 30px;
+      right: -90px;
+      background-color: rgba(0, 115, 170, 0.8);
+      color: #fff;
+      padding: 3px 30px;
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+      transform: rotate(40deg);
+      transform-origin: top center;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+      z-index: 2;
+      display: none;
+      width: 100%;
+    }
+
+    &[data-post-type]::before {
+      display: block;
+    }
+  }
+
+  /* Style for the icon link - Used in Breakdown Modal */
+  .rump-view-icon-link {
+    text-decoration: none;
+    color: #0073aa;
+    flex-shrink: 0;
+
+    .dashicons {
+      font-size: 16px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    &:hover {
+      color: #00a0d2;
+    }
+  }
+
+  /* Add a small scan date display under the unused media stat - Used in Breakdown Stats */
+  .rump-scan-date {
+    display: block;
+    font-size: 11px;
+    opacity: 0.8;
+    margin-top: 4px;
+    font-weight: normal;
+  }
+}
+/* End Breakdown Styles */
+
+/* New Verification Header Styles */
+.rump-verification-header {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border: 1px solid #e3e6f0;
+  border-radius: 6px;
+}
+
+.rump-confidence-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #0073aa 0%, #005a87 100%);
+  color: white;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 115, 170, 0.2);
+}
+
+.rump-confidence-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rump-confidence-score {
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.rump-confidence-label {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.rump-technical-toggle {
+  margin-bottom: 10px;
+}
+
+.rump-technical-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  &:focus {
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+  }
+
+  .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.rump-technical-details {
+  padding-top: 10px;
+  border-top: 1px solid #ddd;
+}
+
+.rump-technical-explanation {
+  margin-bottom: 15px;
+
+  strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+  }
+
+  p {
+    margin: 0;
+    color: #666;
+    line-height: 1.5;
+  }
+}
+
+.rump-query-info {
+  strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #0073aa;
+  }
+
+  pre {
+    background: #f8f9fa;
+    border: 1px solid #e2e4e7;
+    border-radius: 4px;
+    padding: 12px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-x: auto;
+    white-space: pre-wrap;
+
+    code {
+      background: none;
+      padding: 0;
+      margin: 0;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+    }
+  }
+}
+
+.rump-copy-query-btn {
+  background: #0073aa;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: #005a87;
+  }
+
+  &:focus {
+    outline: 2px solid #0073aa;
+    outline-offset: 1px;
+  }
+
+  /* Override WordPress dashicons defaults with more specific selectors */
+  .dashicons {
+    font-size: 12px !important;
+    line-height: 1 !important;
+    width: 12px !important;
+    height: 12px !important;
+    vertical-align: baseline !important;
+  }
+}
+
+/* Ensure consistent checkbox alignment across all RUMP tables */
+/* Legacy checkbox styles - now handled by common styles above */
+
+/* Backup status badges */
+.rump-status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 1;
+
+  &.rump-status-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+  }
+
+  &.rump-status-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+  }
+
+  &.rump-status-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+  }
+
+  &.rump-status-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+  }
+}
+
+/* Backup actions styling */
+.rump-backup-actions {
+  .button {
+    margin-right: 5px;
+    margin-bottom: 3px;
+
+    &:last-child {
+      margin-right: 0;
+    }
+
+    &[disabled] {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+/* Common Styles - Used Across Multiple Pages */
+
+/* Common table wrapper styling */
+.rump-results-table-wrapper {
+  margin-bottom: 20px;
+}
+
+/* Common table styling */
+.rump-results-table {
+  .column-thumbnail {
+    width: 80px;
+  }
+  .column-title {
+    width: 20%;
+  }
+  .column-filename {
+    width: 20%;
+  }
+  .column-dimensions {
+    width: 10%;
+  }
+  .column-size {
+    width: 10%;
+  }
+  .column-date {
+    width: 10%;
+  }
+  .column-actions {
+    width: 15%;
+    vertical-align: middle;
+    text-align: center;
+    .button {
+      display: inline-block;
+      margin-bottom: 5px;
+      width: auto;
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  /* Common checkbox column styling */
+  td.check-column {
+    padding: 7px 0 18px;
+    vertical-align: middle;
+  }
+  th.check-column {
+    padding: 8px 0 7px;
+    vertical-align: middle;
+  }
+  .check-column input[type="checkbox"] {
+    vertical-align: middle;
+    margin: 0 10px;
+  }
+}
+
+/* Common items per page styling */
+.rump-items-per-page-wrapper {
+  margin-bottom: 15px;
+}
+
+.rump-items-per-page {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  label {
+    margin-right: 8px;
+    font-size: 13px;
+  }
+
+  select {
+    min-width: 80px;
+  }
+}
+
+/* Common spacing utilities */
+.rump-standard-spacing {
+  margin-bottom: 20px;
+}
+
+/* End Common Styles */
